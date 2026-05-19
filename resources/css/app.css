@@ -1,0 +1,52 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@layer components {
+    .btn-primary {
+        @apply inline-flex items-center justify-center rounded bg-emerald-600 px-4 py-2.5 text-sm font-black text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center rounded border border-zinc-300 bg-white px-4 py-2.5 text-sm font-black text-zinc-900 transition hover:bg-zinc-100;
+    }
+
+    .btn-light {
+        @apply inline-flex items-center justify-center rounded bg-white px-4 py-2.5 text-sm font-black text-zinc-950 transition hover:bg-zinc-200;
+    }
+
+    .nav-link {
+        @apply rounded px-3 py-2 text-sm font-bold text-zinc-700 transition hover:bg-zinc-100 hover:text-zinc-950;
+    }
+
+    .card {
+        @apply rounded border border-zinc-200 bg-white shadow-sm;
+    }
+
+    .form-label {
+        @apply mb-1 block text-sm font-bold text-zinc-700;
+    }
+
+    .form-input {
+        @apply w-full rounded border border-zinc-300 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100;
+    }
+}
+
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .55s ease, transform .55s ease;
+}
+
+[data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
